@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
 <!-- GT Maru (Grilli Type), self-hosted variable font: weights 300–900 -->
 <style>
-@font-face{font-family:"GT Maru";src:url("fonts/GTMaru-VF.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
-@font-face{font-family:"GT Maru";src:url("fonts/GTMaru-VF.woff2") format("woff2");font-weight:300 900;font-style:oblique 0deg 7deg;font-display:swap}
+@font-face{font-family:"GT Maru";src:url("fonts/GTMaru-VF.woff2") format("woff2"),url("https://kcamacho4-d35ign.github.io/Settley/fonts/GTMaru-VF.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"GT Maru";src:url("fonts/GTMaru-VF.woff2") format("woff2"),url("https://kcamacho4-d35ign.github.io/Settley/fonts/GTMaru-VF.woff2") format("woff2");font-weight:300 900;font-style:oblique 0deg 7deg;font-display:swap}
 :root{
   --ink:#111316; --ink2:#454A52; --mu:#8D939C; --line:#E4E7EB; --tile:#EEF0F3; --bg:#F4F5F7; --card:#FFFFFF;
   --green:#B4482D; --green-h:#9E3E26;
@@ -826,7 +826,7 @@ body[data-view] .nav{padding:4px;border-radius:999px;
 body[data-view] .nav a.on{background:rgba(255,255,255,.7)!important;color:var(--ink)}
 body[data-view] .nav a:hover{background:rgba(255,255,255,.45)!important}
 body[data-view] #cartBtn{background:rgba(18,18,18,.82)!important;color:#fff!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-/* ---- Shop filters: scroll with the page, no frosted band ---- */ .filters{position:static!important;top:auto!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important} /* ---- Phone: soft fade under the header so scrolling content doesn't collide with the logo ---- */ @media (max-width:759px){body:not([data-view="room"]):not([data-view="quiz"]) .hdr{background:linear-gradient(180deg,rgba(244,245,247,.97) 0%,rgba(244,245,247,.9) 50%,rgba(244,245,247,0) 100%)!important} body[data-view="home"] .hdr{background:linear-gradient(180deg,rgba(241,238,234,.97) 0%,rgba(241,238,234,.9) 50%,rgba(241,238,234,0) 100%)!important}}</style>
+/* ---- Shop filters: scroll with the page, no frosted band ---- */ .filters{position:static!important;top:auto!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important} /* ---- Phone: soft fade under the header so scrolling content doesn't collide with the logo ---- */ @media (max-width:759px){body:not([data-view="room"]):not([data-view="quiz"]) .hdr{background:linear-gradient(180deg,rgba(244,245,247,.97) 0%,rgba(244,245,247,.9) 50%,rgba(244,245,247,0) 100%)!important} body[data-view="home"] .hdr{background:linear-gradient(180deg,rgba(241,238,234,.97) 0%,rgba(241,238,234,.9) 50%,rgba(241,238,234,0) 100%)!important}}/* ---- Type pairing: GT Maru for display (headlines, logo, big numbers), Geist for UI/body ---- */ :root{--display:"GT Maru","Geist",system-ui,-apple-system,sans-serif} h1,h2,h3,h4,.logo,.kit .kp b,.dft .tl b,.ln.tot b,.ift .row b{font-family:var(--display)!important}</style>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
