@@ -1529,7 +1529,7 @@ function townWarmthOff(){if(building.GL){building.GL.emissiveIntensity=0;}}
 {const _sw2=seasonWorld;seasonWorld=function(opt={}){_sw2(opt);const {W,D}=dims();
   const sm=snowman(-4+W+2.4,-3+D*.25,.85,-.9);sm.position.y=-.23;XMAS.push(sm);
   const lp=lampPost(-4-1.6,-3+D*.35,.9);lp.position.y=-.23;XMAS.push(lp);
-  const p=SW?(SW.fixed??SEAS_P):0;XMAS.forEach(o=>o.visible=p>.84);if(scene.fog){const d=cam.position.distanceTo(controls.target)||30;scene.fog.near=Math.max(20,d*.95);scene.fog.far=Math.max(46,d*2.2);}};}
+  const p=SW?(SW.fixed??SEAS_P):0;XMAS.forEach(o=>o.visible=p>.84);};}
 
 /* ================= TOWN: same season as home (visitor's date) ================= */
 const TOWN_SEAS=[
