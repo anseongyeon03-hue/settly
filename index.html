@@ -826,7 +826,7 @@ body[data-view] .nav{padding:4px;border-radius:999px;
 body[data-view] .nav a.on{background:rgba(255,255,255,.7)!important;color:var(--ink)}
 body[data-view] .nav a:hover{background:rgba(255,255,255,.45)!important}
 body[data-view] #cartBtn{background:rgba(18,18,18,.82)!important;color:#fff!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-</style>
+/* ---- Shop filters: scroll with the page, no frosted band ---- */ .filters{position:static!important;top:auto!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important} /* ---- Phone: soft fade under the header so scrolling content doesn't collide with the logo ---- */ @media (max-width:759px){body:not([data-view="room"]):not([data-view="quiz"]) .hdr{background:linear-gradient(180deg,rgba(244,245,247,.97) 0%,rgba(244,245,247,.9) 50%,rgba(244,245,247,0) 100%)!important} body[data-view="home"] .hdr{background:linear-gradient(180deg,rgba(241,238,234,.97) 0%,rgba(241,238,234,.9) 50%,rgba(241,238,234,0) 100%)!important}}</style>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -1489,7 +1489,7 @@ function xmasTree(x,z,s=1){const t=new THREE.Group();const G=new THREE.MeshStand
   const g=scene.children.find(c=>c.isGroup&&c.children.some(m=>m.geometry?.type==='CircleGeometry'&&m.geometry.parameters.radius===34));if(!g)return;
   g.children.filter(c=>c.isGroup).forEach((t,i)=>XMAS.push(decorateTree(t,i+1)));
   const xt=xmasTree(-5.9,-4.4,.95);xt.position.y=-.23;XMAS.push(xt);
-  const p=SW?(SW.fixed??SEAS_P):0;XMAS.forEach(o=>o.visible=p>.84);};}
+  const p=SW?(SW.fixed??SEAS_P):0;XMAS.forEach(o=>o.visible=p>.84);if(scene.fog){const d=cam.position.distanceTo(controls.target)||30;scene.fog.near=Math.max(20,d*.95);scene.fog.far=Math.max(46,d*2.2);}};}
 {const _as=applySeason;applySeason=function(p,dt){_as(p,dt);const on=p>.84;for(const o of XMAS)if(o.visible!==on)o.visible=on;};}
 
 
@@ -1529,7 +1529,7 @@ function townWarmthOff(){if(building.GL){building.GL.emissiveIntensity=0;}}
 {const _sw2=seasonWorld;seasonWorld=function(opt={}){_sw2(opt);const {W,D}=dims();
   const sm=snowman(-4+W+2.4,-3+D*.25,.85,-.9);sm.position.y=-.23;XMAS.push(sm);
   const lp=lampPost(-4-1.6,-3+D*.35,.9);lp.position.y=-.23;XMAS.push(lp);
-  const p=SW?(SW.fixed??SEAS_P):0;XMAS.forEach(o=>o.visible=p>.84);};}
+  const p=SW?(SW.fixed??SEAS_P):0;XMAS.forEach(o=>o.visible=p>.84);if(scene.fog){const d=cam.position.distanceTo(controls.target)||30;scene.fog.near=Math.max(20,d*.95);scene.fog.far=Math.max(46,d*2.2);}};}
 
 /* ================= TOWN: same season as home (visitor's date) ================= */
 const TOWN_SEAS=[
@@ -1634,7 +1634,7 @@ function frame(instant=true){const w=innerWidth,h=innerHeight;if(!w||!h)return;r
   const fits=dist=>{cam.position.copy(tgt).addScaledVector(dir,dist);cam.lookAt(tgt);cam.updateMatrixWorld();return corners.every(c=>{const v=c.clone().project(cam);return v.x>xL&&v.x<xR&&v.y<yT&&v.y>yB;});};
   let lo=3,hi=140;for(let i=0;i<22;i++){const m=(lo+hi)/2;fits(m)?hi=m:lo=m;}
   const dist=hi*(VIEW==='room'?(wide?1.0:1.18):VIEW==='home'?1.3:1)*(w<720&&MODE!=='town'?.95:1);
-  if(instant){cam.position.copy(tgt).addScaledVector(dir,dist);controls.target.copy(tgt);}else{const cur=cam.position.clone().sub(controls.target).normalize();cam.position.copy(controls.target).addScaledVector(cur,dist);}
+  if(scene.fog){const town=MODE==='town';scene.fog.near=Math.max(town?26:20,dist*(town?1.05:.95));scene.fog.far=Math.max(town?62:46,dist*(town?2.6:2.2));}if(instant){cam.position.copy(tgt).addScaledVector(dir,dist);controls.target.copy(tgt);}else{const cur=cam.position.clone().sub(controls.target).normalize();cam.position.copy(controls.target).addScaledVector(cur,dist);}
   controls.minDistance=dist*.42;controls.maxDistance=dist*1.9;controls.minAzimuthAngle=az-.75;controls.maxAzimuthAngle=az+.55;controls.minPolarAngle=.55;controls.maxPolarAngle=1.4;
   controls.enabled=VIEW!=='home';controls.enableRotate=MODE!=='town';controls.enableZoom=VIEW==='room';controls.update();needs=4;}
 
